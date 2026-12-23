@@ -1,0 +1,48 @@
+/* The four campaign services share the light isometric art introduced on Home. */
+.services-page .p2-service-block {
+  min-width: 0;
+  padding-block: clamp(36px, 5.5vw, 80px);
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+.services-page .p2-service-block:last-child { padding-bottom: 0; border-bottom: 0; }
+.services-page .p2-service-block > .service-stage,
+.services-page .p2-website-block > .service-stage {
+  display: grid;
+  position: static;
+  top: auto;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+.services-page .p2-service-reversed > .service-stage {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+}
+.p2-service-reversed .p2-service-art { grid-column: 2; grid-row: 1; }
+.p2-service-reversed .package-copy { grid-column: 1; grid-row: 1; }
+.p2-service-block .package-copy,
+.p2-website-block .package-copy { min-width: 0; }
+.p2-service-block .package-copy h3 { word-spacing: .03em; }
+.services-page .p2-website-block { padding-top: clamp(28px, 4vw, 56px); scroll-margin-top: calc(var(--nav-height) + 20px); }
+.p2-service-art {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--p2-radius);
+  background: #f3f0ec;
+}
+.p2-service-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .services-page .p2-service-block { padding-block: 36px; }
+  .services-page .p2-service-block > .service-stage,
+  .services-page .p2-website-block > .service-stage { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .p2-service-reversed .p2-service-art,
+  .p2-service-reversed .package-copy { grid-column: auto; grid-row: auto; }
+  .p2-service-block .package-copy h3 { font-size: clamp(32px, 6vw, 44px); line-height: 1.08; }
+}

@@ -1,0 +1,27 @@
+@media (prefers-reduced-motion: no-preference) {
+  .shaltoux-departure .campaign-spread-lead .campaign-spread-image,
+  .shaltoux-arrival #shaltoux-art { view-transition-name: shaltoux-vocalist; }
+  .shaltoux-arrival .case-heading .cinema-copy { view-transition-name: shaltoux-title; }
+  .shaltoux-arrival .site-header { view-transition-name: shaltoux-nav; }
+  .shaltoux-arrival .case-heading .cinema-media::before { content: none; }
+  .shaltoux-arrival .case-heading .headline-line > span { animation: none; }
+
+  .shaltoux-arrival::view-transition-group(shaltoux-vocalist) {
+    z-index: 1;
+    animation-duration: .65s;
+    animation-timing-function: cubic-bezier(.25,.7,.2,1);
+  }
+  .shaltoux-arrival::view-transition-old(shaltoux-vocalist),
+  .shaltoux-arrival::view-transition-new(shaltoux-vocalist) {
+    height: 100%;
+    object-fit: contain;
+    animation-duration: .65s;
+  }
+  .shaltoux-arrival::view-transition-group(shaltoux-title),
+  .shaltoux-arrival::view-transition-group(shaltoux-nav) { z-index: 2; }
+  .shaltoux-arrival::view-transition-new(shaltoux-title),
+  .shaltoux-arrival::view-transition-new(shaltoux-nav) {
+    animation: arrival-copy .4s ease-out .18s both;
+  }
+  @keyframes arrival-copy { from { opacity: 0; } to { opacity: 1; } }
+}

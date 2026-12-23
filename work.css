@@ -1,0 +1,26 @@
+.work-intro.page-cinema {
+  --cinema-ink: #0b0b0b;
+  --cinema-accent: #f5f5f3;
+}
+.work-intro .page-deck { max-width: 36ch; }
+.work-intro h1 {
+  margin-block: clamp(1.1rem, 2vw, 2rem);
+  font-size: clamp(3.15rem, 6.8vw, 7.25rem);
+  line-height: .99;
+  letter-spacing: -.065em;
+}
+.work-reel > video { opacity: 0; pointer-events: none; }
+.work-reel > video:is(.is-playing, .has-preview-frame) { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion .work-reel > video { transition: opacity .55s var(--easy-ease); }
+}
+
+.work-page .work.cream-section {
+  --cream: #ffffff;
+  --cream-ink: #171717;
+  --cream-muted: #5b5b59;
+  --cream-accent: #171717;
+}
+.work-page .monalisa-work { background: #171717; --blue: #f5f5f3; }
+.work-page .studio-films.cream-section { background: #f5f5f3; }
+.project-details .campaign-story-link { display: flex; width: fit-content; margin-top: .5rem; font-size: .9375rem; }

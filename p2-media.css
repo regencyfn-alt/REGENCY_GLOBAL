@@ -1,0 +1,38 @@
+/* Proposal 02: let each picture define its frame instead of adding a matte. */
+.agency-intro.page-cinema .cinema-media { aspect-ratio: 3 / 2; }
+
+/* These are decorative previews, not the full-screen film player. The global
+   video height cap must not shorten them inside tall cards or short windows. */
+.project-media > .card-loop,
+.cinema-media video,
+.service-orbit > video { max-height: none; }
+
+/* The Super Pharmacists web edit contains 38px mattes at the top and bottom
+   of its 1920 x 1080 canvas. Show its complete 1920 x 1004 active picture.
+   The matching poster and video receive the same crop, so playback is stable. */
+.page-cinema .cinema-media.media-active-wide,
+.project-media.media-active-wide { aspect-ratio: 480 / 251; }
+:is(.page-cinema .cinema-media.media-active-wide, .project-media.media-active-wide) > :is(img, video) {
+  inset: auto 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+  transform: translateY(-50%);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-media.media-active-wide:is(:hover, :focus-visible) > :is(img, .card-loop) { transform: translateY(-50%) scale(1.015); }
+}
+
+/* Fit the entire film and its controls into short landscape displays too.
+   Reserve room for a wrapped title, then size the viewing room to the film. */
+.film-dialog {
+  width: min(900px, 94vw, calc((92svh - 100px) * 16 / 9));
+}
+.film-dialog.portrait-film {
+  width: min(92vw, calc((92svh - 100px) * 9 / 16));
+}
+.film-dialog > video { height: auto; max-height: none; }

@@ -1,0 +1,45 @@
+/* Match the frame to the edit. Apply fade and hover feedback without enlarging the picture. */
+.project-media > img, .project-media > .card-loop,
+.home-page .home-campaign-monalisa .project-media img,
+.service-orbit > :is(img, video), .home-page .about-image img,
+.film-dialog > video {
+  object-fit: contain;
+  object-position: center;
+}
+.project-media > .card-loop {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.motion-enhanced [data-media-reveal] { --reveal-scale: 1; }
+.project-media:is(:hover, :focus-visible) > :is(img, .card-loop) { transform: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .package-preview-card .package-preview-layers { transform: scale(.975); }
+  :root:not(.previews-paused) .package-preview-card:is(:hover, :has(:focus-visible)) .package-preview-layers { transform: none; }
+}
+.home-page .about-image { aspect-ratio: 3 / 2; }
+.home-page .home-campaign-monalisa .project-media { aspect-ratio: 16 / 9; }
+.home-campaign-market .project-media, .work-page-grid .project-media { aspect-ratio: 9 / 16; }
+.home-page .home-campaign-market { width: min(100%, 360px); justify-self: center; padding-top: 0; }
+@media (min-width: 671px) {
+  .home-campaign-pair { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; }
+}
+.work-page-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: clamp(18px, 2.4vw, 42px); }
+.work-page-grid .project { width: min(100%, 365px); justify-self: center; }
+.work-page-grid .project-details { display: block; }
+.work-page-grid .project-details h3 { font-size: clamp(23px, 2.2vw, 36px); }
+.work-page-grid .project-details > p:last-child { margin-top: 8px; }
+.work-page .studio-grid .project-media { aspect-ratio: 16 / 9; }
+.home-footer .footer-portrait {
+  inset: 0 max(0px, calc((100% - 1780px) / 2)) 0 auto;
+  width: min(100%, 1360px);
+}
+.home-footer .footer-portrait :is(img, video) {
+  object-fit: contain;
+  object-position: right center;
+  max-height: none;
+  transform: none;
+}
+@media (max-width: 760px) {
+  .home-footer .footer-portrait :is(img, video) { object-position: center top; }
+}

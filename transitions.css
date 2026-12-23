@@ -1,0 +1,32 @@
+/* Supporting images reveal once inside stationary, unmasked frames. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enhanced [data-media-reveal] {
+    --reveal-scale: 1.025;
+  }
+  .motion-enhanced [data-media-reveal] .media-layer {
+    scale: 1;
+    clip-path: none;
+    transform-origin: 50% 50%;
+    transition: scale 1.1s var(--motion-ease), opacity .85s var(--motion-ease), transform .9s var(--easy-ease);
+  }
+  .motion-enhanced [data-media-reveal].media-pending .media-layer {
+    scale: var(--reveal-scale);
+  }
+  .motion-enhanced [data-media-reveal].media-pending img.media-layer {
+    opacity: .65;
+  }
+  .motion-enhanced [data-media-reveal]:focus-within .media-layer {
+    scale: 1;
+  }
+  .motion-enhanced [data-media-reveal]:focus-within img.media-layer {
+    opacity: 1;
+  }
+  /* Show the complete model; its existing hover orbit supplies the movement. */
+  .motion-enhanced .package-preview-art { --reveal-scale: 1; }
+  .motion-enhanced :is(.work-frame, .client-feature-image) > .media-layer { transform: none; }
+  .motion-enhanced .work-frame { animation: none; }
+  .motion-depth .home-page .feature-journey { height: 300svh; }
+  .motion-depth .feature-scene:not(.scene-flodent) > img { inset: -104px 0; height: calc(100% + 208px); }
+}
+/* Keep a paused preview's decoded frame instead of flashing back to its poster. */
+:is(.hero-photo, .project-media, .work-reel, .footer-portrait) video.has-preview-frame { opacity: 1; }

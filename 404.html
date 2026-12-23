@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark" class="cinema-arriving">
+<head>
+  <style id="page-transitions">@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#0c0d0e">
+  <script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · Regency Global</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/regency-favicon.svg" sizes="any">
+  <link rel="stylesheet" href="/styles.css?v=38">
+  <link rel="stylesheet" href="/cinematic-pages.css?v=38">
+  <link rel="stylesheet" href="/light-editorial.css?v=6">
+  <link rel="stylesheet" href="/p2-media.css?v=1">
+  <style>
+    :root { --content-rail: 1792px; }
+    .site-header { position: static; }
+    .not-found { min-block-size: calc(100svh - var(--nav-height)); display: grid; align-items: center; }
+    .not-found h1 { margin: 0 0 1rem; font-size: clamp(2.75rem, 6vw, 6.75rem); line-height: 1.04; letter-spacing: -.065em; text-wrap: balance; }
+    .not-found p { margin-bottom: 1.75rem; color: var(--p2-muted); font-size: clamp(1.05rem, 1.35vw, 1.35rem); line-height: 1.6; }
+    @media (max-width: 840px) { .not-found { align-items: start; } }
+  </style>
+  <link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Regency Global, home"><img class="brand-lockup" src="/assets/regency-wordmark-200.svg" width="351" height="67" alt=""></a>
+    <div class="theme-picker" role="group" aria-label="Colour theme">
+      <button type="button" data-mode="light" title="Light theme" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+      <button type="button" data-mode="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
+    </div>
+    </div>
+  </header>
+  <main class="page-cinema not-found" aria-labelledby="missing-title">
+    <div class="cinema-stage">
+      <div class="cinema-copy">
+        <h1 id="missing-title">Page not found<span class="accent">.</span></h1>
+        <p>The address may have changed.</p>
+        <a class="button button-light" href="/">Go to the homepage <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cinema-media" aria-hidden="true">
+        <img src="/assets/hero-horizon-v01-960.webp" srcset="/assets/hero-horizon-v01-960.webp 960w, /assets/hero-horizon-v01-1920.webp 1920w" sizes="(max-width: 840px) 100vw, min(84vw, 1680px)" alt="" width="1920" height="1080" fetchpriority="high">
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,187 @@
+.home-services {
+  background: #fff;
+  border-block: 1px solid #dededb;
+}
+.home-services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px 32px;
+}
+.home-services-header h2 {
+  margin-top: 18px;
+  font-size: clamp(38px, 5.7vw, 78px);
+  line-height: 1.02;
+}
+.home-services-header .text-link { flex: none; }
+.home-services-intro { max-width: 47ch; margin-top: 20px; color: #5b5b59; font-size: 16px; line-height: 1.65; }
+.home-services .package-preview {
+  gap: clamp(16px, 2vw, 26px);
+  margin-top: clamp(30px, 4vw, 54px);
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+.home-services .package-preview-card {
+  padding: 0;
+  border-color: #dededb;
+  background: transparent;
+}
+.home-services .package-preview-art { margin: 0; }
+.package-preview-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(18px, 2vw, 25px);
+}
+.package-preview-copy h3 {
+  font-size: clamp(22px, 2.1vw, 31px);
+  line-height: 1.14;
+}
+.package-preview-copy p {
+  max-width: 36ch;
+  margin-block: 10px 17px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.package-preview-copy .text-link { margin-top: auto; }
+
+@media (max-width: 850px) {
+  .home-services .package-preview { grid-template-columns: 1fr; }
+}
+@media (max-width: 670px) {
+  .home-services-header { flex-direction: column; align-items: start; gap: 14px; }
+}
+
+.home-recognition {
+  background: #f5f5f3;
+  border-block: 1px solid #dededb;
+  scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+.home-recognition-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 24px;
+}
+.home-recognition img { width: 48px; height: auto; flex: none; }
+.home-recognition-copy { flex: 1; }
+.home-recognition .eyebrow { color: #5b5b59; font-size: 10px; }
+.home-recognition-title {
+  margin-top: 6px;
+  font-size: clamp(23px, 2.5vw, 35px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+.home-recognition .text-link { color: #5b5b59; }
+
+.home-page .feature-intro { padding-block: clamp(56px, 6.5vw, 96px) 36px; }
+.home-page .feature-journey { padding-bottom: 0; }
+.home-page .feature-static-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: clamp(22px, 3vw, 40px) var(--gutter);
+  text-align: center;
+}
+.home-page .feature-static-links a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .home-page .feature-static-links { flex-direction: column; gap: 2px; }
+}
+.motion-depth .home-page .feature-journey { height: 214svh; }
+.home-page .feature-sticky { min-height: 400px; }
+
+.home-work { padding-block: clamp(56px, 6.5vw, 100px) clamp(70px, 8vw, 120px); background: #fff; }
+.home-work-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 55px);
+}
+.home-work-heading h2 { font-size: clamp(38px, 5.2vw, 72px); max-width: 12ch; }
+.home-work-heading .text-link { flex: none; }
+.home-campaign-lead .project-media { aspect-ratio: 16 / 9; }
+.home-campaign-caption { padding-top: 22px; }
+.home-campaign-caption .eyebrow { color: #5b5b59; font-size: 10px; }
+.home-campaign-caption h3 {
+  margin-top: 8px;
+  font-size: clamp(25px, 3.1vw, 43px);
+  letter-spacing: -.05em;
+  line-height: 1.12;
+}
+.home-campaign-caption p:not(.eyebrow) { color: var(--muted); font-size: 16px; line-height: 1.65; }
+.home-campaign-lead .home-campaign-caption {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, .7fr);
+  gap: 24px 64px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.home-campaign-story { max-width: 40ch; }
+.home-campaign-story .home-campaign-format { margin-top: 14px; font-size: 12px; color: #70706e; }
+.home-campaign-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 90px);
+  align-items: start;
+  margin-top: clamp(42px, 6vw, 88px);
+}
+.home-campaign-market { padding-top: clamp(32px, 7vw, 104px); }
+.home-campaign-market .project-media { aspect-ratio: 16 / 10; }
+.home-campaign-monalisa .project-media { aspect-ratio: 5 / 4; }
+.home-campaign-monalisa .project-media img { object-fit: cover; background: #232323; }
+.home-campaign-pair .home-campaign-caption > p { margin-top: 13px; max-width: 36ch; }
+.home-campaign-pair h3 { font-size: clamp(26px, 3vw, 39px); }
+.home-page .about {
+  padding-block: clamp(60px, 7vw, 105px);
+  background: #f5f5f3;
+  border-bottom: 1px solid var(--rule);
+}
+.home-page .about-layout { grid-template-columns: .9fr 1.1fr; }
+.home-page .about-image { aspect-ratio: 1.16; }
+.home-page .about-copy h2 { font-size: clamp(36px, 4.5vw, 66px); }
+.home-page .home-footer .contact { padding-block: clamp(70px, 9vw, 135px); }
+.home-page .home-footer .contact h2 { font-size: clamp(40px, 5.8vw, 82px); }
+
+@media (max-width: 850px) {
+  .home-services .package-preview-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .home-services .package-preview-art { aspect-ratio: auto; min-height: 240px; }
+  .home-services .package-preview-copy { padding: 26px; }
+  .home-services .package-preview-copy h3 { font-size: 27px; }
+  .home-services .package-preview-copy .text-link { margin-top: 20px; }
+  .home-campaign-lead .home-campaign-caption { grid-template-columns: 1fr; gap: 16px; }
+  .home-campaign-story { max-width: 50ch; }
+}
+@media (max-width: 670px) {
+  .home-recognition-inner { gap: 15px; flex-wrap: wrap; }
+  .home-recognition img { width: 40px; }
+  .home-recognition-copy { flex-basis: calc(100% - 55px); }
+  .home-recognition .text-link { margin-left: 55px; }
+  .home-work-heading { align-items: start; flex-direction: column; gap: 12px; }
+  .home-work-heading h2 { max-width: none; }
+  .home-campaign-pair { grid-template-columns: 1fr; gap: 42px; }
+  .home-campaign-market { padding-top: 0; }
+  .home-campaign-monalisa { max-width: 100%; }
+  .home-campaign-monalisa .project-media { aspect-ratio: 16 / 10; }
+  .home-page .about-layout { grid-template-columns: 1fr; }
+  .home-page .about-image { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 540px) {
+  .home-services .package-preview-card { display: flex; }
+  .home-services .package-preview-art { aspect-ratio: 8 / 5; min-height: 0; }
+  .home-services .package-preview-copy { padding: 23px; }
+}

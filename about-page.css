@@ -1,0 +1,87 @@
+.agency-intro {
+  --cinema-ink: #0b0b0b;
+  --cinema-accent: #f5f5f3;
+  --cinema-aspect: 3 / 2;
+}
+.agency-intro h1 {
+  margin-block: clamp(1rem, 2vw, 2rem);
+  font-size: clamp(3rem, 6.2vw, 7rem);
+  line-height: 1;
+  letter-spacing: -.068em;
+}
+.agency-team-grid,
+.agency-project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
+}
+.agency-intro .eyebrow,
+.agency-project .eyebrow { font-size: .75rem; }
+.agency-deck,
+.agency-team-copy p,
+.agency-project-copy > p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.24vw, 1.25rem);
+  line-height: 1.65;
+}
+.agency-intro .button {
+  margin-top: clamp(24px, 2.8vw, 42px);
+  font-size: .9375rem;
+}
+.agency-project-image { width: 100%; height: auto; }
+
+.agency-team,
+.agency-project { padding-block: clamp(50px, 7vw, 110px); }
+.agency-team {
+  --cream: #ffffff;
+  --cream-ink: #171717;
+  --cream-accent: #171717;
+  --cream-muted: #5b5b59;
+  --rule: #d8d8d5;
+}
+.agency-team h2,
+.agency-project h2 {
+  font-size: clamp(40px, 4.7vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -.062em;
+}
+.agency-team-copy p { margin-block-start: 1.3rem; }
+.agency-team-grid { align-items: start; }
+.agency-people { margin: 0; }
+.agency-people > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: baseline;
+  gap: .25rem 1.5rem;
+  padding-block: clamp(20px, 2.4vw, 36px);
+  border-top: 1px solid var(--rule);
+}
+.agency-people > div:last-child { border-bottom: 1px solid var(--rule); }
+.agency-people dt {
+  font-size: clamp(24px, 2.1vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -.055em;
+  font-weight: 700;
+}
+.agency-people dd { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.agency-project {
+  --blue: #f5f5f3;
+  --muted: #cdcdca;
+  background: #171717;
+}
+.agency-project-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.agency-project-copy h2 { max-width: 12ch; margin-block: 1rem 1.25rem; }
+.agency-project-copy .text-link { margin-top: 1rem; font-size: .9375rem; }
+
+@media (max-width: 760px) {
+  .agency-team-grid,
+  .agency-project-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .agency-project-copy { grid-row: 1; }
+  .agency-intro h1 { font-size: clamp(2.65rem, 9.8vw, 4.8rem); }
+  .agency-intro .button { margin-top: 1.25rem; }
+}
+@media (max-width: 540px) {
+  .agency-people > div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+}

@@ -1,0 +1,125 @@
+.booking-cinema {
+  --cinema-ink: #0b0b0b;
+  --cinema-accent: #f5f5f3;
+}
+.booking-cinema.page-cinema .booking-stage {
+  display: grid;
+  align-items: center;
+}
+.booking-cinema.page-cinema .booking-art {
+  width: min(62%, 45rem);
+}
+.booking-cinema.page-cinema .enquiry-intro {
+  margin-inline-start: max(var(--gutter), calc((100% - var(--content-rail)) / 2 + var(--gutter)));
+  padding: clamp(27px, 4.2vw, 64px) 0;
+  max-width: 55%;
+}
+.booking-cinema h1 {
+  margin-block: .2em .23em;
+  font-size: clamp(46px, 6.5vw, 108px);
+  line-height: 1;
+  letter-spacing: -.067em;
+}
+.booking-cinema .page-deck {
+  max-width: 40ch;
+  color: #d5d5d2;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+}
+.booking-details.contact-page {
+  --cream: #f5f5f3;
+  --cream-ink: #171717;
+  --cream-accent: #171717;
+  --cream-muted: #5b5b59;
+  min-height: auto;
+  padding-block: clamp(22px, 4vw, 66px) clamp(42px, 6vw, 90px);
+}
+.booking-details .enquiry-address { margin-top: .25rem; }
+.booking-details .enquiry-address h2 {
+  font-size: clamp(2rem, 3.7vw, 4rem);
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+.booking-details .enquiry-address h2 span { color: var(--cream-accent); }
+.booking-details .enquiry-address address {
+  margin: 1rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.contact-page.cream-section .enquiry-form {
+  min-width: 0;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+#meeting-request fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+#meeting-request legend {
+  width: 100%;
+  margin-block-end: 1.1rem;
+  padding: 0 0 .65rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+#meeting-request .enquiry-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.booking-zone, .booking-topic { grid-column: 1 / -1; }
+#meeting-request .enquiry-fields label { font-size: .9375rem; }
+#meeting-request .enquiry-fields label > span { font-size: .8125rem; }
+#meeting-request .enquiry-fields :is(input, select) {
+  min-height: 3rem;
+  margin-top: .35rem;
+  font-size: 1rem;
+}
+#meeting-request .enquiry-actions { flex-wrap: wrap; gap: .75rem 1rem; }
+#meeting-request .enquiry-actions p { max-width: 24ch; font-size: .875rem; }
+#meeting-request .button { font-size: .9375rem; }
+#meeting-draft { gap: .5rem 1.25rem; }
+#meeting-draft h2 { width: 100%; margin: 0; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.035em; }
+#meeting-draft p, #meeting-draft .text-link { font-size: 1rem; }
+#meeting-copy-status { color: var(--cream-muted); font-size: .9375rem; }
+#meeting-copy-text {
+  width: 100%;
+  padding: .75rem;
+  border: 1px solid var(--rule);
+  background: #ffffff;
+  color: var(--cream-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+@media (max-width: 540px) {
+  #meeting-request .enquiry-fields { grid-template-columns: 1fr; }
+  #meeting-request .enquiry-actions p { max-width: 100%; }
+  #meeting-request .enquiry-actions .button { width: 100%; justify-content: center; }
+}
+@media (max-width: 840px) {
+  .booking-cinema.page-cinema .booking-art { width: 68%; }
+  .booking-cinema.page-cinema .booking-art::after {
+    background: linear-gradient(90deg, var(--cinema-ink), rgb(11 11 11 / .92) 18%, rgb(11 11 11 / .4) 55%, transparent 80%);
+  }
+  .booking-cinema h1 { font-size: clamp(39px, 7vw, 59px); }
+}
+@media (max-width: 760px) {
+  .booking-details .enquiry-layout { grid-template-columns: 1fr; }
+  .booking-details .enquiry-address { order: 1; }
+}
+@media (max-width: 540px) {
+  .booking-cinema.page-cinema .booking-art { width: 100%; }
+  .booking-cinema.page-cinema .enquiry-intro {
+    max-width: 80%;
+    padding-block: 26px;
+  }
+  .booking-cinema .page-deck { font-size: 1rem; }
+  .booking-cinema.page-cinema .booking-art::after {
+    background: linear-gradient(90deg, var(--cinema-ink), rgb(11 11 11 / .87) 45%, rgb(11 11 11 / .54) 77%, rgb(11 11 11 / .07)),
+      linear-gradient(0deg, var(--cinema-ink), transparent 25%, transparent 80%, var(--cinema-ink));
+  }
+}

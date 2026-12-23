@@ -1,0 +1,165 @@
+/* A neutral landscape stage lets each campaign supply the colour. */
+:where(.page-cinema) {
+  --cinema-ink: #0b0b0b;
+  --cinema-accent: #f5f5f3;
+  --cinema-aspect: 16 / 9;
+}
+.page-cinema {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: var(--nav-height, 0px) 0;
+  transition-property: none;
+  background: var(--cinema-ink);
+  color: #f5f5f3;
+  --blue: var(--cinema-accent);
+}
+html:not(.has-js) .page-cinema { padding-top: 0; }
+.page-cinema .cinema-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  inline-size: min(100%, 2000px);
+  min-block-size: 0;
+  margin-inline: auto;
+  padding: 0;
+  gap: 0;
+}
+.page-cinema .cinema-copy {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  min-width: 0;
+  width: auto;
+  max-width: 52%;
+  margin-inline-start: max(var(--gutter), calc((100% - var(--content-rail)) / 2 + var(--gutter)));
+  padding-block: clamp(3rem, 6.7vw, 7rem);
+}
+.cinema-copy .eyebrow { color: var(--cinema-accent); }
+.cinema-copy :is(.signal, .button-light) { background-color: var(--cinema-accent); }
+.cinema-copy .button-light { color: #191919; }
+.cinema-copy .button-light:is(:hover, :focus-visible) { background-color: #f9f9f9; color: #191919; }
+.cinema-copy .accent { color: var(--cinema-accent); }
+.page-cinema .cinema-copy h1 { letter-spacing: -.055em; word-spacing: .025em; }
+.page-cinema .cinema-media {
+  grid-area: 1 / 1;
+  position: relative;
+  justify-self: end;
+  width: min(84%, max(56rem, 142svh));
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: var(--cinema-aspect);
+  overflow: hidden;
+  background: var(--cinema-ink);
+  border: 0;
+}
+.cinema-media > :is(img, video), .cinema-media .hero-photo > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.cinema-media > video { opacity: 0; transition: opacity .75s ease; }
+.cinema-media > video:is(.is-playing, .has-preview-frame) { opacity: 1; }
+.page-cinema .cinema-media::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--cinema-ink), color-mix(in srgb, var(--cinema-ink) 94%, transparent) 12%, color-mix(in srgb, var(--cinema-ink) 68%, transparent) 29%, transparent 64%),
+    linear-gradient(0deg, color-mix(in srgb, var(--cinema-ink) 52%, transparent), transparent 22%);
+}
+.cinema-media .motion-control {
+  z-index: 3;
+  inset: auto clamp(1rem, 3vw, 3.5rem) clamp(1rem, 2vw, 2rem) auto;
+  background: #090909c9;
+  color: white;
+}
+@media (min-width: 2001px) {
+  .page-cinema .cinema-media { mask-image: linear-gradient(to left, transparent, #000 8%); }
+  .cinema-media .motion-control { right: 10%; }
+}
+@media (max-width: 840px) {
+  .page-cinema .cinema-stage { display: flex; flex-direction: column; align-items: stretch; }
+  .page-cinema .cinema-media { order: -1; width: 100%; }
+  .page-cinema .cinema-media::after {
+    background: linear-gradient(to top, var(--cinema-ink), color-mix(in srgb, var(--cinema-ink) 40%, transparent) 11%, transparent 32%);
+  }
+  .cinema-media .motion-control { right: var(--gutter); bottom: 1.25rem; }
+  .page-cinema .cinema-copy {
+    margin: 0;
+    max-width: none;
+    padding: .65rem var(--gutter) clamp(2rem, 5vw, 3.25rem);
+  }
+}
+
+/* A solid matte draws off the picture. Text and controls stay in place. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.cinema-arriving) .cinema-copy :is(.headline-line > span, .hero-in) { animation: none; }
+  .cinema-arriving .cinema-copy .headline-line > span {
+    animation: regency-headline .92s var(--motion-ease) calc(.075s + var(--line-delay, 0s)) both;
+  }
+  .cinema-arriving .cinema-copy .hero-in { animation-duration: .8s; animation-delay: calc(60ms * var(--enter, 0)); }
+
+  /* The new page dissolves in while its picture opens independently. */
+  ::view-transition-group(root) { animation-duration: .48s; }
+  ::view-transition-old(root) { animation: editorial-exit .48s ease both; }
+  ::view-transition-new(root) { animation: editorial-enter .48s ease both; }
+  @keyframes editorial-exit { to { opacity: 0; } }
+  @keyframes editorial-enter { from { opacity: 0; } }
+  .previews-paused::view-transition-old(root),
+  .previews-paused::view-transition-new(root) { animation-duration: 0s; }
+
+  .cinema-arriving .cinema-media::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background: var(--cinema-ink);
+    transform-origin: left;
+    animation: cinema-open 1.15s cubic-bezier(.22,.75,.19,1) both;
+  }
+  .brand-intro-on .cinema-media::before { animation-play-state: paused; }
+  @keyframes cinema-open {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+  .has-motion [data-editorial-reveal] {
+    transition: opacity .75s ease var(--entry-delay, 0s), translate .85s cubic-bezier(.2,.76,.24,1) var(--entry-delay, 0s);
+  }
+  .has-motion [data-editorial-reveal].is-pending:not(:focus-within, :target) { opacity: .7; translate: 0 12px; }
+  .has-motion [data-editorial-reveal="frame"].is-pending { translate: none; opacity: 1; }
+  .has-motion [data-editorial-reveal="frame"] .campaign-spread-image { position: relative; }
+  .has-motion [data-editorial-reveal="frame"] .campaign-spread-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--matte, #f5f5f3);
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .9s cubic-bezier(.2,.76,.24,1) var(--entry-delay, 0s);
+  }
+  .has-motion [data-editorial-reveal="frame"].is-pending:not(:focus-within) .campaign-spread-image::after { transform: scaleX(.9); }
+  .has-motion [data-editorial-reveal="rule"] { position: relative; }
+  .has-motion [data-editorial-reveal="rule"]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -.8rem;
+    left: 0;
+    height: 2px;
+    background: var(--section-trim, currentColor);
+    opacity: .64;
+    transform-origin: left;
+    transition: transform 1.05s cubic-bezier(.22,.72,.16,1);
+  }
+  .has-motion [data-editorial-reveal="rule"].is-pending:not(:focus-within)::after { transform: scaleX(.06); }
+}
